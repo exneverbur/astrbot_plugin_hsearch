@@ -1,0 +1,7 @@
+name: astrbot_plugin_hsearch
+display_name: 识图搜索
+desc: 通过 avscan 识图 API 返回匹配结果、相似度、跳转链接和匹配截图
+version: v1.0.0
+author: Codex
+repo: ""
+astrbot_version: ">= 3.4.31"

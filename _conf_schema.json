@@ -1,0 +1,31 @@
+{
+  "api_url": {
+    "description": "识图 API 地址",
+    "hint": "接收 multipart/form-data，图片字段名为 file",
+    "type": "string",
+    "default": "https://avscan.cc/search"
+  },
+  "merge_forward": {
+    "description": "结果合并转发",
+    "hint": "开启后每个结果作为一个节点合并转发；仅 OneBot v11 平台支持",
+    "type": "bool",
+    "default": true
+  },
+  "render_image": {
+    "description": "结果转为图片",
+    "hint": "开启后所有结果渲染成一张图片发送",
+    "type": "bool",
+    "default": false
+  },
+  "blur_match_image": {
+    "description": "匹配图片高斯模糊",
+    "hint": "开启后发送的匹配截图会被高斯模糊",
+    "type": "bool",
+    "default": false
+  },
+  "blur_radius": {
+    "description": "高斯模糊值（越高越模糊）",
+    "type": "float",
+    "default": 15.0
+  }
+}
