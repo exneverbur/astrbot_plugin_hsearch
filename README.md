@@ -4,7 +4,7 @@ AstrBot框架插件，可以以图搜视频。
 
 ## 概述
 
-`astrbot_plugin_pig` 可以以图片调用 avscan 识图 API，返回匹配视频编号、相似度、跳转链接和匹配截图 使用`/hs识别` 指令调用插件功能
+`astrbot_plugin_search` 可以以图片调用 avscan 识图 API，返回匹配视频编号、相似度、跳转链接和匹配截图 使用`/hs识别` 指令调用插件功能
 
 ## 仓库地址
 
