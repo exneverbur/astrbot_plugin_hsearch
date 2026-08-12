@@ -1,7 +1,20 @@
 name: astrbot_plugin_hsearch
 display_name: 识图搜索
-desc: 通过 avscan 识图 API 返回匹配结果、相似度、跳转链接和匹配截图
-version: v1.0.0
-author: Codex
-repo: ""
-astrbot_version: ">= 3.4.31"
+short_desc: 通过 avscan 识图 API 反查番号、相似度与匹配截图
+desc: |
+  基于 avscan 识图 API 的 AstrBot 插件。
+
+  - 发送 `/hs识别` 并附带图片即可识图
+  - 返回车牌号、相似度、跳转链接和匹配截图
+  - 支持结果合并转发、结果转图片、匹配截图高斯模糊
+version: 1.0.0
+author: exneverbur
+repo: https://github.com/exneverbur/astrbot_plugin_hsearch
+astrbot_version: ">=3.4.31"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+social_link: https://github.com/exneverbur
+tags:
+  - 识图
+  - avscan
