@@ -228,11 +228,26 @@ class HSearchPlugin(Star):
             async with session.post(self.api_url, data=form, headers=headers) as resp:
                 text = await resp.text()
                 if resp.status != 200:
-                    raise RuntimeError(f"API HTTP {resp.status}: {text[:200]}")
+                    logger.error(
+                        "hsearch: 识图 API 返回异常状态 %s，响应头：%s，响应内容：%s",
+                        resp.status,
+                        dict(resp.headers),
+                        text[:800],
+                    )
+                    content_type = resp.headers.get("content-type", "")
+                    if resp.status >= 500 and "html" in content_type:
+                        raise RuntimeError(
+                            "识图服务当前不可用（上游返回 5xx），请稍后重试或更换 API 地址"
+                        )
+                    raise RuntimeError(f"API HTTP {resp.status}")
                 try:
                     return json.loads(text)
                 except Exception:
-                    raise RuntimeError(f"API 返回非 JSON：{text[:200]}")
+                    logger.error(
+                        "hsearch: 识图 API 返回非 JSON，响应内容：%s",
+                        text[:800],
+                    )
+                    raise RuntimeError("API 返回非 JSON")
 
     # ---------------- 用户图片提取 ----------------
 
@@ -701,8 +716,8 @@ class HSearchPlugin(Star):
         try:
             data = await self._upload_image(image_bytes)
         except Exception as e:
-            logger.error(f"hsearch: 识图 API 请求失败: {e}")
-            yield event.plain_result(f"识图请求失败：{str(e)[:120]}")
+            logger.error("hsearch: 识图 API 请求失败: %s", e, exc_info=True)
+            yield event.plain_result(f"识图失败（{e}），请查看控制台日志。")
             return
 
         results = self._normalize_results(data)
@@ -714,8 +729,8 @@ class HSearchPlugin(Star):
             async for result in self._deliver_results(event, results):
                 yield result
         except Exception as e:
-            logger.error(f"hsearch: 发送结果失败: {e}")
-            yield event.plain_result(f"结果发送失败：{str(e)[:120]}")
+            logger.error("hsearch: 发送结果失败: %s", e, exc_info=True)
+            yield event.plain_result("结果发送失败，请查看控制台日志。")
 
     async def initialize(self):
         await asyncio.to_thread(self._cleanup_old_files)
